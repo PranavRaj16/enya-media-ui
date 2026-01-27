@@ -2074,6 +2074,176 @@
 
 
 
+// import { useMemo, useState, useEffect } from "react";
+// import { useNavigate } from "react-router-dom";
+// import Navbar from "../components/Navbar";
+// import Banner from "../components/Banner";
+// import Row from "../components/Row";
+// import { sections, allMoviesFlat } from "../data/movies";
+// import { getContinueWatchingList, getTrendingList } from "../utils/progress";
+
+// export default function Home() {
+//   const navigate = useNavigate();
+//   const [query, setQuery] = useState("");
+//   const [showEnyaInfo, setShowEnyaInfo] = useState(false);
+
+//   // ✅ forces Home to re-read progress/views when they change
+//   const [refreshKey, setRefreshKey] = useState(0);
+
+//   useEffect(() => {
+//     const onProgress = () => setRefreshKey((k) => k + 1);
+//     const onViews = () => setRefreshKey((k) => k + 1);
+
+//     window.addEventListener("nx_progress_updated", onProgress);
+//     window.addEventListener("nx_views_updated", onViews);
+
+//     const onVis = () => {
+//       if (!document.hidden) setRefreshKey((k) => k + 1);
+//     };
+//     document.addEventListener("visibilitychange", onVis);
+
+//     return () => {
+//       window.removeEventListener("nx_progress_updated", onProgress);
+//       window.removeEventListener("nx_views_updated", onViews);
+//       document.removeEventListener("visibilitychange", onVis);
+//     };
+//   }, []);
+
+//   // ✅ Keep your curated HOME sections (we will pick Recommended + Latest from here)
+//   const homeSections = useMemo(() => sections, []);
+
+//   const library = useMemo(() => allMoviesFlat(), []);
+
+//   const continueItems = useMemo(() => {
+//     return getContinueWatchingList(library, { limit: 12 });
+//   }, [library, refreshKey]);
+
+//   const trendingItems = useMemo(() => {
+//     return getTrendingList(library, { limit: 12 });
+//   }, [library, refreshKey]);
+
+//   // ✅ Build sections in the exact order:
+//   // Trending Now → Recommended → Latest → Continue Watching
+//   const combinedSections = useMemo(() => {
+//     const list = [];
+
+//     // 1) Trending Now (only if has items)
+//     if (trendingItems.length > 0) {
+//       list.push({ title: "Trending Now", items: trendingItems });
+//     }
+
+//     // 2) Recommended (from your existing sections)
+//     const recommended =
+//       homeSections.find((s) => (s.title || "").toLowerCase() === "recommended") || null;
+//     if (recommended?.items?.length) list.push(recommended);
+
+//     // 3) Latest (from your existing sections)
+//     const latest =
+//       homeSections.find((s) => (s.title || "").toLowerCase() === "latest") || null;
+//     if (latest?.items?.length) list.push(latest);
+
+//     // 4) Continue Watching (only if has items)
+//     if (continueItems.length > 0) {
+//       list.push({ title: "Continue Watching", items: continueItems });
+//     }
+
+//     // ✅ OPTIONAL: if you have other extra sections and still want them below, add them here
+//     // (but you earlier wanted to remove Clips/Movies/Re-releases from Home rows)
+//     const extras = homeSections.filter((s) => {
+//       const t = (s.title || "").toLowerCase();
+//       return t !== "recommended" && t !== "latest" &&
+//         !t.includes("clips") && !t.includes("movies") &&
+//         !t.includes("re-releases") && !t.includes("rereleases");
+//     });
+
+//     list.push(...extras);
+
+//     return list;
+//   }, [trendingItems, continueItems, homeSections]);
+
+//   const filteredSections = useMemo(() => {
+//     if (!query.trim()) return combinedSections;
+//     const q = query.toLowerCase();
+//     return combinedSections
+//       .map((s) => ({
+//         ...s,
+//         items: (s.items || []).filter((m) =>
+//           `${m.title} ${m.duration} ${m.uploadedAt || ""}`.toLowerCase().includes(q)
+//         ),
+//       }))
+//       .filter((s) => (s.items || []).length > 0);
+//   }, [query, combinedSections]);
+
+//   // hero play target stays the same (prefer Latest then Recommended)
+//   const playTarget = useMemo(() => {
+//     const latestSection =
+//       combinedSections.find((s) => (s.title || "").toLowerCase() === "latest") || null;
+//     const recommendedSection =
+//       combinedSections.find((s) => (s.title || "").toLowerCase() === "recommended") ||
+//       combinedSections[0] ||
+//       null;
+
+//     return latestSection?.items?.[0] || recommendedSection?.items?.[0] || null;
+//   }, [combinedSections]);
+
+//   const handlePlay = () => {
+//     if (playTarget?.id) navigate(`/watch/${playTarget.id}`);
+//   };
+
+//   return (
+//     <div className="nx-app">
+//       <Navbar query={query} setQuery={setQuery} />
+
+//       <Banner
+//         title="Enya Media"
+//         desc="Classic stories. Modern experience."
+//         bgVideo="/videos/background.mp4"
+//         onPlay={handlePlay}
+//         onMoreInfo={() => setShowEnyaInfo(true)}
+//       />
+
+//       <main className="nx-main">
+//         {filteredSections.map((section) => (
+//           <Row key={section.title} title={section.title} items={section.items} />
+//         ))}
+//       </main>
+
+//       {showEnyaInfo && (
+//         <div className="enyaInfoOverlay" onClick={() => setShowEnyaInfo(false)}>
+//           <div className="enyaInfoModal" onClick={(e) => e.stopPropagation()}>
+//             <button className="enyaInfoClose" onClick={() => setShowEnyaInfo(false)}>
+//               ✕
+//             </button>
+
+//             <div className="enyaInfoHero">
+//               <div className="enyaInfoTitle">Enya Media</div>
+//               <div className="enyaInfoTagline">Classic stories. Modern experience.</div>
+//             </div>
+
+//             <div className="enyaInfoBody">
+//               <p className="enyaInfoText">
+//                 Enya Media is a curated streaming space for timeless classics, rare clips, and
+//                 restored moments — presented with a clean, Netflix-like experience.
+//               </p>
+
+//               <div className="enyaInfoActions">
+//                 <button className="nx-btn nx-btn--primary" onClick={() => setShowEnyaInfo(false)}>
+//                   Okay
+//                 </button>
+//                 <button className="nx-btn nx-btn--ghost" onClick={() => setShowEnyaInfo(false)}>
+//                   Close
+//                 </button>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
+
+
+
 import { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
@@ -2115,10 +2285,14 @@ export default function Home() {
   const library = useMemo(() => allMoviesFlat(), []);
 
   const continueItems = useMemo(() => {
+    // ✅ explicitly use refreshKey so eslint is happy + it recomputes on refreshKey change
+    void refreshKey;
     return getContinueWatchingList(library, { limit: 12 });
   }, [library, refreshKey]);
 
   const trendingItems = useMemo(() => {
+    // ✅ explicitly use refreshKey so eslint is happy + it recomputes on refreshKey change
+    void refreshKey;
     return getTrendingList(library, { limit: 12 });
   }, [library, refreshKey]);
 
@@ -2134,7 +2308,8 @@ export default function Home() {
 
     // 2) Recommended (from your existing sections)
     const recommended =
-      homeSections.find((s) => (s.title || "").toLowerCase() === "recommended") || null;
+      homeSections.find((s) => (s.title || "").toLowerCase() === "recommended") ||
+      null;
     if (recommended?.items?.length) list.push(recommended);
 
     // 3) Latest (from your existing sections)
@@ -2147,13 +2322,17 @@ export default function Home() {
       list.push({ title: "Continue Watching", items: continueItems });
     }
 
-    // ✅ OPTIONAL: if you have other extra sections and still want them below, add them here
-    // (but you earlier wanted to remove Clips/Movies/Re-releases from Home rows)
+    // ✅ OPTIONAL: keep other extra sections (excluding clips/movies/re-releases)
     const extras = homeSections.filter((s) => {
       const t = (s.title || "").toLowerCase();
-      return t !== "recommended" && t !== "latest" &&
-        !t.includes("clips") && !t.includes("movies") &&
-        !t.includes("re-releases") && !t.includes("rereleases");
+      return (
+        t !== "recommended" &&
+        t !== "latest" &&
+        !t.includes("clips") &&
+        !t.includes("movies") &&
+        !t.includes("re-releases") &&
+        !t.includes("rereleases")
+      );
     });
 
     list.push(...extras);
@@ -2177,7 +2356,8 @@ export default function Home() {
   // hero play target stays the same (prefer Latest then Recommended)
   const playTarget = useMemo(() => {
     const latestSection =
-      combinedSections.find((s) => (s.title || "").toLowerCase() === "latest") || null;
+      combinedSections.find((s) => (s.title || "").toLowerCase() === "latest") ||
+      null;
     const recommendedSection =
       combinedSections.find((s) => (s.title || "").toLowerCase() === "recommended") ||
       combinedSections[0] ||
@@ -2211,26 +2391,38 @@ export default function Home() {
       {showEnyaInfo && (
         <div className="enyaInfoOverlay" onClick={() => setShowEnyaInfo(false)}>
           <div className="enyaInfoModal" onClick={(e) => e.stopPropagation()}>
-            <button className="enyaInfoClose" onClick={() => setShowEnyaInfo(false)}>
+            <button
+              className="enyaInfoClose"
+              onClick={() => setShowEnyaInfo(false)}
+            >
               ✕
             </button>
 
             <div className="enyaInfoHero">
               <div className="enyaInfoTitle">Enya Media</div>
-              <div className="enyaInfoTagline">Classic stories. Modern experience.</div>
+              <div className="enyaInfoTagline">
+                Classic stories. Modern experience.
+              </div>
             </div>
 
             <div className="enyaInfoBody">
               <p className="enyaInfoText">
-                Enya Media is a curated streaming space for timeless classics, rare clips, and
-                restored moments — presented with a clean, Netflix-like experience.
+                Enya Media is a curated streaming space for timeless classics, rare
+                clips, and restored moments — presented with a clean, Netflix-like
+                experience.
               </p>
 
               <div className="enyaInfoActions">
-                <button className="nx-btn nx-btn--primary" onClick={() => setShowEnyaInfo(false)}>
+                <button
+                  className="nx-btn nx-btn--primary"
+                  onClick={() => setShowEnyaInfo(false)}
+                >
                   Okay
                 </button>
-                <button className="nx-btn nx-btn--ghost" onClick={() => setShowEnyaInfo(false)}>
+                <button
+                  className="nx-btn nx-btn--ghost"
+                  onClick={() => setShowEnyaInfo(false)}
+                >
                   Close
                 </button>
               </div>
