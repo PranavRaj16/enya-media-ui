@@ -1,0 +1,1613 @@
+/* =========================================================
+   NETFLIX.CSS — CLEAN, CONSISTENT, WATCH-PAGE OPTIMISED
+   ========================================================= */
+
+.nx-app {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 15% 0%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(900px 450px at 80% 10%, rgba(229,9,20,0.08), transparent 55%),
+    #0b0b0b;
+}
+
+/* =========================================================
+   NAVBAR (smaller menu text, premium feel)
+   ========================================================= */
+.nx-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 50;
+  transition: background 200ms ease;
+  background: linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,0));
+}
+
+.nx-nav--solid {
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(8px);
+}
+
+.nx-nav__left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nx-logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #e50914;
+  font-size: 20px;
+}
+
+.nx-nav__links {
+  display: flex;
+  gap: 16px;
+}
+
+.nx-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+
+  font-size: 14px;          /* FIXED: was 23px earlier */
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  opacity: .9;
+}
+.nx-link:hover { opacity: 1; }
+
+.nx-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Search */
+.nx-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 9999px;
+  background: rgba(0,0,0,.35);
+}
+.nx-search input {
+  width: 360px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 13px;
+}
+.nx-ic { opacity: .75; }
+
+/* Buttons */
+.nx-btn {
+  border: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.nx-btn--primary { background:#fff; color:#000; }
+.nx-btn--muted { background: rgba(109,109,110,.6); color:#fff; }
+.nx-btn--ghost {
+  background: transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+}
+.nx-btn:hover { transform: translateY(-1px); opacity: .95; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.nx-hero {
+  position: relative;
+  height: 72vh;
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+.nx-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.1) contrast(1.05);
+  transform: scale(1.03);
+}
+
+.nx-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,.92) 0%,
+    rgba(0,0,0,.55) 45%,
+    rgba(0,0,0,.2) 75%
+  );
+}
+
+.nx-hero__content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 56px;
+  max-width: 980px;
+}
+
+.nx-hero__title {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.nx-hero__desc {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+  opacity: .88;
+  max-width: 560px;
+}
+
+.nx-hero__actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.nx-hero__fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 130px;
+  background: linear-gradient(to top, #0b0b0b, rgba(11,11,11,0));
+}
+
+/* =========================================================
+   ROWS + CARDS
+   ========================================================= */
+.nx-main {
+  padding: 0 40px 60px;
+  margin-top: 0;              /* ✅ stop pulling rows into the hero */
+  position: relative;
+  z-index: 2; 
+}
+
+.nx-row { margin-top: 22px; }
+
+.nx-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.nx-row__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.nx-row__all {
+  font-size: 12px;
+  opacity: .65;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.nx-row__rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory;
+}
+.nx-row__rail::-webkit-scrollbar { height: 8px; }
+.nx-row__rail::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.15);
+  border-radius: 999px;
+}
+
+/* Cards */
+.nx-card {
+  position: relative;
+  min-width: 240px;
+  width: 240px;
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.nx-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(0,0,0,.55);
+  border-color: rgba(255,255,255,.14);
+}
+
+.nx-card__img {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+  display: block;
+  background: #111;
+}
+
+.nx-card__meta {
+  padding: 10px 10px 12px;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.70));
+}
+
+.nx-card__title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-card__sub {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.nx-card__dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(0,0,0,.75);
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* =========================================================
+   WATCH PAGE (MAIN REQUEST)
+   ========================================================= */
+.nx-watch {
+  padding-top: 74px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 18px;
+  padding-left: 28px;
+  padding-right: 28px;
+  padding-bottom: 28px;
+  align-items: start;
+}
+
+.nx-player {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  box-shadow: 0 22px 60px rgba(0,0,0,.55);
+}
+
+.nx-player__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+
+.nx-player__title {
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-video { padding: 14px; }
+
+/* Player shell */
+.nx-netflixPlayer {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04),
+              0 18px 50px rgba(0,0,0,.55);
+}
+
+.nx-netflixVideo,
+.nx-video__player {
+  width: 100%;
+  height: 62vh;
+  min-height: 420px;
+  max-height: 620px;
+  background: #000;
+  object-fit: contain;
+  display: block;
+}
+
+/* Controls overlay */
+.nx-ctrl {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 220ms ease;
+}
+.nx-ctrl.hide { opacity: 0; pointer-events: none; }
+.nx-ctrl.show { opacity: 1; }
+
+.nx-ctrlTop {
+  padding: 14px 16px;
+  font-weight: 800;
+  font-size: 14px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0));
+}
+
+.nx-ctrlCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-bigPlay {
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+.nx-bigPlay:hover { transform: scale(1.06); }
+
+.nx-ctrlBottom {
+  padding: 12px 14px;
+  background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0));
+}
+
+.nx-seek {
+  width: 100%;
+  accent-color: #e50914;
+}
+
+.nx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.nx-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nx-btn2 {
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nx-time {
+  font-size: 12px;
+  opacity: .7;
+}
+
+/* Side panel */
+.nx-side {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  max-height: 720px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-side__head {
+  padding: 14px;
+  font-weight: 900;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nx-side__list {
+  overflow-y: auto;
+}
+
+.nx-side__item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  cursor: pointer;
+}
+.nx-side__item:hover { background: rgba(255,255,255,.06); }
+
+.nx-side__item img {
+  width: 124px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #111;
+}
+
+.nx-side__title {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.nx-side__sub {
+  font-size: 12px;
+  opacity: .75;
+}
+
+
+/* =========================================
+   FIX: Short Films heading should be on top,
+   cards should be below (not beside)
+   ========================================= */
+
+/* Make each row stack vertically */
+.nx-row {
+  display: block !important;
+}
+
+/* Row header should take full width */
+.nx-row__head {
+  width: 100% !important;
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  margin-bottom: 12px !important;
+}
+
+/* Force the rail (cards) to go BELOW the header */
+.nx-row__rail {
+  width: 100% !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  padding-bottom: 10px !important;
+}
+
+/* Optional: keep "VIEW ALL" next to title */
+.nx-row__all {
+  margin-left: 8px !important;
+}
+
+/* If your Short Films page uses a different structure like .rowHeader/.rowScroller */
+.row {
+  display: block !important;
+}
+.rowHeader {
+  width: 100% !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 12px !important;
+  margin-bottom: 12px !important;
+}
+.rowScroller {
+  width: 100% !important;
+  display: flex !important;
+  overflow-x: auto !important;
+}
+
+/* =======================
+   VIEW ALL PAGE GRID
+   ======================= */
+.nx-viewallGrid{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1200px){
+  .nx-viewallGrid{ grid-template-columns: repeat(4, minmax(180px, 1fr)); }
+}
+@media (max-width: 960px){
+  .nx-viewallGrid{ grid-template-columns: repeat(3, minmax(160px, 1fr)); }
+}
+@media (max-width: 640px){
+  .nx-viewallGrid{ grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+}
+
+.nx-viewallCard{
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.nx-viewallCard:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0,0,0,.55);
+  border-color: rgba(255,255,255,.16);
+}
+
+.nx-viewallThumb{
+  position: relative;
+  background: #111;
+}
+.nx-viewallThumb img{
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.nx-viewallDur{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  font-size: 12px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.72);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.nx-viewallMeta{
+  padding: 10px 10px 12px;
+}
+.nx-viewallTitle{
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nx-viewallSub{
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: .72;
+}
+
+
+
+
+
+/* =========================================================
+   NETFLIX FULL-BLEED PLAYER (same width + same height feel)
+   ========================================================= */
+
+/* Big cinema player container */
+.nx-netflixPlayer {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 140px); /* full screen feel under navbar */
+  max-height: 720px;           /* netflix-like limit on big screens */
+  min-height: 520px;           /* keeps it big even on small screens */
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 22px 60px rgba(0,0,0,.55);
+}
+
+/* The video must fill the container (Netflix style) */
+.nx-netflixVideo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+  object-fit: cover;   /* ✅ IMPORTANT: fills width+height like Netflix */
+  object-position: center;
+}
+
+/* If your Watch page still uses nx-video__player class */
+.nx-video__player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+  object-fit: cover;   /* ✅ IMPORTANT */
+  object-position: center;
+}
+
+/* For smaller screens */
+@media (max-width: 900px) {
+  .nx-netflixPlayer {
+    height: calc(100vh - 160px);
+    min-height: 420px;
+    border-radius: 1px;
+  }
+}
+
+
+
+
+
+
+
+.nx-side__thumb{
+  width: 124px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  background:#111;
+  display:block;
+}
+
+
+
+
+
+/* =========================
+   ENYA INFO MODAL (Netflix-style)
+   ========================= */
+.enyaInfoOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+}
+
+.enyaInfoModal{
+  width: min(920px, 94vw);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: #121214;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65);
+  position: relative;
+}
+
+.enyaInfoClose{
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  font-weight: 900;
+}
+
+.enyaInfoHero{
+  padding: 26px 26px 18px;
+  background: linear-gradient(135deg, rgba(229,9,20,.22), rgba(0,0,0,0));
+}
+
+.enyaInfoTitle{
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.enyaInfoTagline{
+  margin-top: 6px;
+  opacity: .85;
+  font-size: 15px;
+}
+
+.enyaInfoBody{
+  padding: 18px 26px 26px;
+}
+
+.enyaInfoText{
+  opacity: .85;
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
+.enyaInfoGrid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 780px){
+  .enyaInfoGrid{ grid-template-columns: 1fr; }
+}
+
+.enyaInfoCard{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.enyaInfoCardTitle{
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.enyaInfoCardText{
+  opacity: .8;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.enyaInfoActions{
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+
+
+
+
+
+
+
+
+.enyaInfoOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+}
+.enyaInfoModal{
+  width: min(920px, 94vw);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: #121214;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65);
+  position: relative;
+}
+.enyaInfoClose{
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  font-weight: 900;
+}
+.enyaInfoHero{
+  padding: 26px 26px 18px;
+  background: linear-gradient(135deg, rgba(229,9,20,.22), rgba(0,0,0,0));
+}
+.enyaInfoTitle{
+  font-size: 34px;
+  font-weight: 900;
+}
+.enyaInfoTagline{
+  margin-top: 6px;
+  opacity: .85;
+  font-size: 15px;
+}
+.enyaInfoBody{ padding: 18px 26px 26px; }
+.enyaInfoText{ opacity: .85; line-height: 1.65; margin: 0 0 16px; }
+
+.enyaInfoGrid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 780px){
+  .enyaInfoGrid{ grid-template-columns: 1fr; }
+}
+.enyaInfoCard{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  border-radius: 14px;
+  padding: 14px;
+}
+.enyaInfoCardTitle{ font-weight: 900; margin-bottom: 6px; }
+.enyaInfoCardText{ opacity: .8; line-height: 1.55; font-size: 14px; }
+.enyaInfoActions{ margin-top: 16px; display: flex; gap: 10px; }
+
+
+
+.nx-row{
+  margin-top: 24px;
+}
+
+.nx-row__head{
+  padding-top: 10px;         /* ✅ pushes heading down a bit */
+}
+
+.nx-row__title{
+  font-size: 22px;
+  font-weight: 900;
+}
+
+
+
+
+
+
+/* =========================
+   Netflix-style hero video
+   ========================= */
+
+.nx-hero{
+  position: relative;
+  height: 72vh;
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+/* base image stays as fallback */
+.nx-hero__bg{
+  position:absolute; inset:0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+  filter: saturate(1.05) contrast(1.05);
+}
+
+/* hero video on top of bg image */
+.nx-hero__video{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 450ms ease;
+  transform: scale(1.02);
+}
+
+/* when video is ready */
+.nx-hero__video.is-on{
+  opacity: 0.85;
+}
+
+/* keep your shade above video */
+.nx-hero__shade{
+  position:absolute; inset:0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,.92) 0%,
+    rgba(0,0,0,.55) 45%,
+    rgba(0,0,0,.20) 75%
+  );
+  z-index: 1;
+}
+
+/* content above everything */
+.nx-hero__content{
+  position: relative;
+  z-index: 2;
+}
+
+
+
+/* =========================
+   ViewAll page (same feel as Short Films)
+   ========================= */
+.nx-viewall{
+  padding-top: 84px;
+  padding-left: 28px;
+  padding-right: 28px;
+  padding-bottom: 32px;
+}
+
+.nx-viewall__top{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.nx-viewall__title{
+  font-size: 22px;
+  font-weight: 900;
+  opacity: .98;
+}
+
+.nx-viewall__empty{
+  margin-top: 18px;
+  opacity: .8;
+}
+
+/* grid like short films */
+.nx-viewall__grid{
+  display:grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1200px){
+  .nx-viewall__grid{ grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px){
+  .nx-viewall__grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 650px){
+  .nx-viewall__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+.nx-gridCard{
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nx-gridCard__thumb{
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.35);
+}
+
+.nx-gridCard__thumb,
+.nx-gridCard__thumb video{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.nx-gridCard:hover .nx-gridCard__thumb{
+  transform: translateY(-2px);
+  transition: transform 160ms ease;
+}
+
+.nx-gridCard__dur{
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(0,0,0,.75);
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: .95;
+}
+
+.nx-gridCard__meta{
+  padding-top: 10px;
+}
+
+.nx-gridCard__title{
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-gridCard__sub{
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: .7;
+}
+
+
+
+
+/* =========================
+   Re-release metadata styling
+   ========================= */
+.nx-rmeta{
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  opacity: .86;
+  line-height: 1.35;
+}
+
+.nx-rmeta__line b{
+  opacity: .95;
+  font-weight: 800;
+}
+
+
+
+/* ===== HERO BACKGROUND VIDEO FIX ===== */
+.nx-hero {
+  position: relative;
+  height: 72vh;
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+/* The actual video layer */
+.nx-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* Netflix-style full cover */
+  transform: scale(1.02);
+  filter: saturate(1.1) contrast(1.05);
+  z-index: 0;
+}
+
+/* Image fallback layer */
+.nx-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  transition: opacity 200ms ease;
+}
+
+/* Make sure shade + content sit above video */
+.nx-hero__shade,
+.nx-hero__fade,
+.nx-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+
+/* ===== HERO VIDEO BACKGROUND ===== */
+.nx-hero{
+  position: relative;
+  height: 72vh;
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+.nx-hero__video{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  background: #000;
+}
+
+.nx-hero__bg{
+  position:absolute;
+  inset:0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.nx-hero__shade{
+  position:absolute;
+  inset:0;
+  z-index: 1;
+  background: linear-gradient(to right, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.2) 75%);
+}
+
+.nx-hero__fade{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 130px;
+  z-index: 2;
+  background: linear-gradient(to top, #0b0b0b, rgba(11,11,11,0));
+}
+
+.nx-hero__content{
+  position: relative;
+  z-index: 3;
+}
+
+
+/* ===== HERO VIDEO – FINAL FIX ===== */
+
+.nx-hero {
+  position: relative;
+  height: 72vh;
+  padding-top: 64px;
+  overflow: hidden;
+  background: black;
+}
+
+/* video must be BEHIND content */
+.nx-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* dark overlay */
+.nx-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,.85) 0%,
+    rgba(0,0,0,.45) 45%,
+    rgba(0,0,0,.15) 75%
+  );
+  z-index: 1;
+}
+
+.nx-hero__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(to top, #0b0b0b, transparent);
+  z-index: 2;
+}
+
+/* content ABOVE video */
+.nx-hero__content {
+  position: relative;
+  z-index: 3;
+}
+
+
+
+/* =========================================================
+   HERO VIDEO OVERRIDE (FINAL FIX — MAKE VIDEO VISIBLE)
+   Put this at the VERY BOTTOM of netflix.css
+   ========================================================= */
+
+.nx-hero {
+  background: #000 !important;
+}
+
+.nx-hero__video {
+  opacity: 1 !important;              /* ✅ MAKE IT VISIBLE */
+  z-index: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transform: scale(1.02) !important;
+}
+
+.nx-hero__shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.nx-hero__fade {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+}
+
+.nx-hero__content {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+
+
+/* =========================================================
+   HERO → RECOMMENDED SPACING TUNING (ELEGANT FIX)
+   ========================================================= */
+
+/* Reduce hero height slightly */
+.nx-hero {
+  height: 64vh !important;   /* was ~72vh */
+}
+
+/* Reduce bottom fade so it doesn't push content */
+.nx-hero__fade {
+  height: 80px !important;   /* was 130–140px */
+}
+
+/* Pull Recommended section slightly upward */
+.nx-main {
+  margin-top: -24px !important;
+  padding-top: 0 !important;
+}
+
+/* Slightly tighten first row spacing */
+.nx-row:first-child {
+  margin-top: 8px !important;
+}
+
+
+
+/* =========================
+   PAGE HEADER (Short Films, Movies, Re-releases)
+   ========================= */
+.nx-page{
+  padding-top: 84px;          /* ✅ pushes content below fixed navbar */
+  padding-left: 28px;
+  padding-right: 28px;
+  padding-bottom: 32px;
+}
+
+.nx-page__top{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.nx-page__title{
+  font-size: 22px;
+  font-weight: 900;
+  opacity: .98;
+}
+
+/* =========================
+   VIEW ALL BUTTON (pages)
+   ========================= */
+.nx-page__top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.nx-page__left{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+}
+
+.nx-viewallBtn{
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.nx-viewallBtn:hover{
+  color: #fff;
+}
+
+
+/* =========================
+   VIEW ALL BUTTON (pages)
+   ========================= */
+.nx-viewallBtn{
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.nx-viewallBtn:hover{
+  color: #fff;
+}
+
+
+
+
+
+
+/* =========================
+   PRO CARDS + HOVER PREVIEW
+   ========================= */
+.nx-card--pro .nx-card__media{
+  position: relative;
+}
+
+.nx-card__preview{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:138px;
+  object-fit:cover;
+  z-index:2;
+  border-radius: 0;
+}
+
+.nx-badge{
+  position:absolute;
+  left:10px;
+  top:10px;
+  z-index:3;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  padding:4px 8px;
+  border-radius:999px;
+  background: rgba(229,9,20,.95);
+  color:#fff;
+}
+
+.nx-progress{
+  position:absolute;
+  left:0; right:0;
+  bottom:0;
+  height:4px;
+  background: rgba(255,255,255,.12);
+  z-index:3;
+}
+.nx-progress__bar{
+  height:100%;
+  background: rgba(229,9,20,.95);
+}
+
+.nx-card__actions{
+  margin-top: 10px;
+  display:flex;
+  gap:10px;
+}
+
+.nx-chip{
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.35);
+  color:#fff;
+  padding:6px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+}
+.nx-chip:hover{ opacity:.95; transform: translateY(-1px); }
+
+/* make View All look like link */
+.nx-linkLike{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   WATCH: floating controls
+   ========================= */
+.nx-floatControls{
+  position:absolute;
+  right: 12px;
+  bottom: 12px;
+  display:flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.nx-fbtn{
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.45);
+  color:#fff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor:pointer;
+}
+.nx-fbtn:hover{ opacity:.95; transform: translateY(-1px); }
+
+
+
+
+/* ===== Card progress + hover actions ===== */
+.nx-prog{
+  position:absolute;
+  left:0; right:0;
+  bottom:0;
+  height: 4px;
+  background: rgba(255,255,255,.12);
+}
+.nx-prog__in{
+  height:100%;
+  background: rgba(229,9,20,.95);
+}
+
+.nx-hover{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.15));
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+  justify-content:flex-start;
+  padding: 12px;
+}
+
+.nx-hbtn{
+  border: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 900;
+  background: #fff;
+  color:#000;
+}
+.nx-hbtn--ghost{
+  background: rgba(0,0,0,.35);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+/* ===== Custom Player UI ===== */
+.nx-pui{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition: opacity 200ms ease;
+}
+.nx-pui.hide{ opacity:0; pointer-events:none; }
+.nx-pui.show{ opacity:1; }
+
+.nx-puiTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 14px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,0));
+}
+.nx-puiTitle{
+  font-weight: 900;
+  font-size: 14px;
+  opacity:.95;
+  max-width: 70%;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+.nx-puiRight{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.nx-pbtn{
+  border:1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.38);
+  color:#fff;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor:pointer;
+}
+
+.nx-puiCenter{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.nx-puiBottom{
+  padding: 10px 12px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,0));
+}
+
+.nx-puiRow{
+  margin-top: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.nx-vol input{
+  width: 140px;
+}
+
+/* Chapters */
+.nx-chapters{
+  position: relative;
+  height: 10px;
+  margin-top: -6px;
+}
+.nx-chMarker{
+  position:absolute;
+  top:0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(229,9,20,.9);
+  transform: translateX(-50%);
+  cursor:pointer;
+}
+
+.nx-chList{
+  margin-top: 10px;
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nx-chItem{
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.35);
+  color:#fff;
+  border-radius: 12px;
+  padding: 6px 10px;
+  cursor:pointer;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.nx-chT{ opacity:.75; font-weight: 900; font-size: 12px; }
+.nx-chL{ font-weight: 900; font-size: 12px; opacity:.95; }
+
+/* Next overlay */
+.nx-nextOverlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,.45);
+}
+.nx-nextCard{
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.62);
+  padding: 14px;
+  border-radius: 14px;
+  width: min(420px, 92%);
+}
+.nx-nextTitle{
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.nx-nextBtns{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+}
+
+.nx-tapToShow{
+  position:absolute;
+  inset:0;
+  background: transparent;
+  border:none;
+}
+
+/* Mini mode (just in case) */
+.nx-miniOn .nx-netflixVideo{
+  object-fit: cover;
+}
+
+
+
+
+
+.nx-row__title {
+  text-transform: capitalize;
+  letter-spacing: .4px;
+}
+
+
+
+.nx-gridCard__thumb video,
+.nx-gridCard__thumb{
+  width: 100% !important;
+  height: 160px !important;
+  object-fit: cover !important;
+  display: block !important;
+}

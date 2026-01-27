@@ -1,0 +1,632 @@
+:root{
+  --bg:#0b0b0f;
+  --text:#fff;
+  --muted:rgba(255,255,255,.72);
+  --muted2:rgba(255,255,255,.5);
+  --card:#141414;
+  --red:#e50914;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a{color:inherit; text-decoration:none;}
+button{cursor:pointer; border:none; background:none; color:inherit;}
+
+.appShell{min-height:100vh;}
+.rowsWrap{padding: 0 40px 80px;}
+
+/* NAV */
+.nav{
+  position:fixed; top:0; left:0; right:0;
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 40px;
+  z-index:50;
+  transition: background .25s ease;
+}
+.navScrolled{background: rgba(0,0,0,.75); backdrop-filter: blur(10px);}
+.navLeft{display:flex; align-items:center; gap:18px;}
+.logo{font-weight:900; letter-spacing:2px; color:var(--red); font-size:22px;}
+.navLink{opacity:.9; font-size:14px;}
+.navLink:hover{opacity:1;}
+.navRight{display:flex; align-items:center; gap:12px;}
+.searchBox{
+  display:flex; align-items:center; gap:8px;
+  border:1px solid rgba(255,255,255,.18);
+  padding:8px 10px;
+  border-radius:999px;
+  min-width:320px;
+  background: rgba(0,0,0,.25);
+}
+.searchBox input{
+  width:100%;
+  border:none; outline:none;
+  background:transparent;
+  color:var(--text);
+}
+.signInBtn{
+  border:1px solid rgba(255,255,255,.18);
+  padding:10px 14px;
+  border-radius:10px;
+  background: rgba(0,0,0,.25);
+}
+
+/* BANNER */
+.banner{
+  height: 78vh;
+  background-size: cover;
+  background-position:center;
+  position:relative;
+  padding-top:68px;
+}
+.bannerContent{
+  position:absolute;
+  left:40px;
+  bottom:120px;
+  max-width: 560px;
+}
+.bannerTitle{font-size:64px; margin:0 0 10px;}
+.bannerDesc{color:var(--muted); line-height:1.45; font-size:16px;}
+.bannerBtns{display:flex; gap:12px; margin-top:18px;}
+.btnPrimary{
+  background:#fff; color:#000;
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:700;
+}
+.btnGhost{
+  background: rgba(109,109,110,.7);
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:700;
+}
+.bannerFadeBottom{
+  position:absolute; left:0; right:0; bottom:0; height:180px;
+  background: linear-gradient(180deg, rgba(0,0,0,0), var(--bg));
+}
+.bannerFadeTop{
+  position:absolute; left:0; right:0; top:0; height:120px;
+  background: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,0));
+}
+
+/* ROWS */
+.row{margin-top:-40px; padding-top:40px;}
+.rowHeader{display:flex; align-items:center; gap:12px;}
+.rowHeader h2{margin:0; font-size:22px;}
+.rowLink{
+  margin-left:10px;
+  color:var(--muted2);
+  font-size:12px;
+  letter-spacing:1px;
+}
+.rowScroller{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding: 14px 0 10px;
+  scroll-behavior:smooth;
+}
+.rowScroller::-webkit-scrollbar{height:8px;}
+.rowScroller::-webkit-scrollbar-thumb{background: rgba(255,255,255,.15); border-radius:999px;}
+
+/* CARD */
+.card{
+  position:relative;
+  min-width: 240px;
+  height: 135px;
+  border-radius:6px;
+  overflow:hidden;
+  background:#111;
+  transform-origin:center;
+  transition: transform .18s ease;
+}
+.card:hover{transform: scale(1.12); z-index:5;}
+.cardImg{width:100%; height:100%; object-fit:cover; display:block;}
+.cardHover{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.9));
+  display:flex; align-items:center; justify-content:space-between;
+  opacity:0;
+  transition: opacity .18s ease;
+}
+.card:hover .cardHover{opacity:1;}
+.cardTitle{font-size:14px; font-weight:700;}
+.miniBtn{
+  width:34px; height:34px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  display:grid; place-items:center;
+  background: rgba(0,0,0,.35);
+}
+
+/* MODAL */
+.modalOverlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.72);
+  display:flex; align-items:center; justify-content:center;
+  z-index:100;
+}
+.modal{
+  width:min(900px, 92vw);
+  border-radius:14px;
+  overflow:hidden;
+  background:#181818;
+}
+.modalHero{
+  height: 380px;
+  background-size: cover;
+  background-position:center;
+  position:relative;
+}
+.modalClose{
+  position:absolute; top:14px; right:14px;
+  width:40px; height:40px;
+  border-radius:999px;
+  background: rgba(0,0,0,.5);
+}
+.modalHeroContent{
+  position:absolute; left:26px; bottom:22px;
+  max-width: 560px;
+}
+.meta{display:flex; gap:10px; color:var(--muted); font-size:14px; margin:10px 0;}
+.pill{
+  border:1px solid rgba(255,255,255,.25);
+  padding:2px 8px;
+  border-radius:999px;
+}
+.modalBtns{display:flex; gap:12px; margin-top:10px;}
+.modalBody{padding:20px 26px 26px;}
+.modalDesc{color:var(--muted); line-height:1.6;}
+.modalGrid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  color:var(--muted2);
+}
+
+/* WATCH */
+.watchPage{padding: 90px 40px;}
+.backBtn{
+  border:1px solid rgba(255,255,255,.18);
+  padding:10px 14px;
+  border-radius:10px;
+  background: rgba(0,0,0,.25);
+}
+.playerShell{margin-top:18px;}
+.fakePlayer{
+  height: 70vh;
+  border-radius:16px;
+  background: #000;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.12);
+}
+.fakePlayerInner{color:var(--muted); text-align:center;}
+/* =========================
+   APP BACKGROUND (richer)
+   ========================= */
+.nx-app {
+  background: radial-gradient(1200px 600px at 15% 0%, rgba(255,255,255,0.06), transparent 60%),
+              radial-gradient(1000px 500px at 80% 10%, rgba(255,0,0,0.06), transparent 55%),
+              #0b0b0e;
+  min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR (smaller headings)
+   ========================= */
+.nx-navbar, .nx-nav, header, .topbar {
+  height: 64px;
+}
+
+.nx-navbar a, .nx-nav a, header a, .topbar a, nav a {
+  font-size: 14px;        /* smaller */
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  opacity: 0.9;
+}
+
+.nx-navbar a:hover, .nx-nav a:hover, header a:hover, .topbar a:hover, nav a:hover {
+  opacity: 1;
+}
+
+/* ENYA brand */
+.nx-logo, .nx-brand, .logo {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* Search input */
+.nx-search input, input[type="search"] {
+  height: 40px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* Sign in button smaller */
+.nx-btn, .nx-btn2, button {
+  font-size: 13px;
+}
+
+/* =========================
+   HERO VIDEO BACKGROUND
+   ========================= */
+.nx-hero {
+  position: relative;
+  height: 72vh;
+  min-height: 520px;
+  max-height: 760px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nx-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  filter: brightness(0.75) contrast(1.05) saturate(1.05);
+}
+
+.nx-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 420px at 20% 25%, rgba(0,0,0,0.25), rgba(0,0,0,0.85) 70%),
+    linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.75));
+}
+
+.nx-hero__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 92px 56px 40px;
+  max-width: 900px;
+}
+
+.nx-hero__title {
+  font-size: 72px;
+  line-height: 1.02;
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.nx-hero__tagline {
+  margin: 0 0 18px;
+  font-size: 16px;
+  opacity: 0.9;
+  color: rgba(255,255,255,0.92);
+}
+
+.nx-hero__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.nx-hero__btn {
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.nx-hero__btn--primary {
+  background: #fff;
+  color: #000;
+  border-color: transparent;
+}
+
+/* Where content begins after hero */
+.nx-homeBody {
+  padding-top: 10px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nx-hero__content { padding: 88px 22px 34px; }
+  .nx-hero__title { font-size: 44px; }
+  .nx-hero { min-height: 460px; height: 62vh; }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   Navbar Account Dropdown
+   ========================= */
+.nx-userMenu { position: relative; }
+
+.nx-userDropdown{
+  position: absolute;
+  right: 0;
+  top: 54px;
+  width: 170px;
+  background: rgba(20,20,20,.98);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6);
+  z-index: 999;
+}
+
+.nx-userItem{
+  width: 100%;
+  text-align: left;
+  padding: 12px 12px;
+  font-size: 14px;
+  color: #fff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nx-userItem:hover{ background: rgba(255,255,255,.08); }
+
+.nx-userItem--danger{
+  color: #ffb3b3;
+}
+
+.nx-userItem--danger:hover{
+  background: rgba(229,9,20,.18);
+}
+
+/* =========================
+   Profile Page
+   ========================= */
+.nx-profilePage{
+  padding-top: 90px;
+  padding-left: 28px;
+  padding-right: 28px;
+  padding-bottom: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.nx-profileCard{
+  width: min(640px, 94vw);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.nx-profileTitle{
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.nx-profileSub{
+  margin-top: 4px;
+  opacity: .75;
+  font-size: 14px;
+}
+
+.nx-profileForm{
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.nx-profileLabel{
+  font-size: 13px;
+  opacity: .75;
+}
+
+.nx-profileInput{
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  outline: none;
+}
+
+.nx-profileInput:focus{
+  border-color: rgba(229,9,20,.6);
+}
+
+.nx-profileActions{
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.nx-profileSaved{
+  margin-top: 10px;
+  opacity: .85;
+  line-height: 1.5;
+}
+
+
+
+/* =========================
+   Auth popup (Sign In)
+   ========================= */
+.nx-authOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 22px;
+}
+
+.nx-authModal{
+  width: min(460px, 94vw);
+  border-radius: 16px;
+  background: #121214;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 30px 80px rgba(0,0,0,.65);
+  padding: 18px;
+}
+
+.nx-authTitle{
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.nx-authSub{
+  margin-top: 6px;
+  opacity: .75;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.nx-authLabel{
+  display:block;
+  margin-top: 14px;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.nx-authInput{
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  outline: none;
+}
+
+.nx-authInput:focus{
+  border-color: rgba(229,9,20,.6);
+}
+
+.nx-authError{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(229,9,20,.16);
+  border: 1px solid rgba(229,9,20,.28);
+  color: #ffd2d2;
+  font-size: 13px;
+}
+
+.nx-authActions{
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* nice message in profile */
+.nx-profileMsg{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  opacity: .9;
+}
+
+
+
+/* ===========================
+   PROFILE MENU (NAVBAR)
+   =========================== */
+
+.nx-profile {
+  position: relative;
+}
+
+.nx-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.nx-profileMenu {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  background: #111;
+  border-radius: 8px;
+  min-width: 140px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+  overflow: hidden;
+  z-index: 999;
+}
+
+.nx-profileItem {
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nx-profileItem:hover {
+  background: #222;
+}
+
+
+.nx-videoThumb {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.nx-videoThumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nx-thumbActions {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.nx-videoThumb:hover .nx-thumbActions {
+  opacity: 1;
+}
+
+.nx-thumbActions button {
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 14px;
+}
