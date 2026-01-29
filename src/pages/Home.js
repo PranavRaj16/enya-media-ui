@@ -2116,11 +2116,11 @@ export default function Home() {
 
   const continueItems = useMemo(() => {
     return getContinueWatchingList(library, { limit: 12 });
-  }, [library, refreshKey]);
+  }, [library]);
 
   const trendingItems = useMemo(() => {
     return getTrendingList(library, { limit: 12 });
-  }, [library, refreshKey]);
+  }, [library]);
 
   // ✅ Build sections in the exact order:
   // Trending Now → Recommended → Latest → Continue Watching

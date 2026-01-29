@@ -196,9 +196,10 @@ export default function MyList() {
           <div className="nx-viewall__empty">Your list is empty.</div>
         ) : (
           <div className="nx-viewall__grid">
-            {items.map((m) => (
-             console.log(m),
-              <div key={m.id} className="nx-gridCard">
+            {items.map((m) => {
+              console.log(m);
+              return (
+                <div key={m.id} className="nx-gridCard">
                 <div
                   className="nx-gridCard__thumb"
                   onClick={() => nav(`/watch/${m.id}`)}

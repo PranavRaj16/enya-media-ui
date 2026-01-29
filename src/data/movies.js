@@ -472,7 +472,7 @@ export const rereleases = [
   originalReleaseDate: "1962-01-31",
   rereleaseDate: "2026-02-01",
   genre: "Comedy / Drama",
-  thumb: "/thumbs/gundamma.jpg",
+    thumb: "/thumbs/gundamma.jpg"
   }
 ];
 
