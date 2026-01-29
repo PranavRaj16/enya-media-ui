@@ -471,8 +471,7 @@ export const rereleases = [
   director: "K. Kamalakara Kameswara Rao",
   originalReleaseDate: "1962-01-31",
   rereleaseDate: "2026-02-01",
-  genre: "Comedy / Drama",
-    thumb: "/thumbs/gundamma.jpg"
+  genre: "Comedy / Drama"
   }
 ];
 

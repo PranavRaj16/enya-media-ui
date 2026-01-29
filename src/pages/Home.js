@@ -2088,26 +2088,9 @@ export default function Home() {
   const [showEnyaInfo, setShowEnyaInfo] = useState(false);
 
   // ✅ forces Home to re-read progress/views when they change
-  const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
-    const onProgress = () => setRefreshKey((k) => k + 1);
-    const onViews = () => setRefreshKey((k) => k + 1);
 
-    window.addEventListener("nx_progress_updated", onProgress);
-    window.addEventListener("nx_views_updated", onViews);
-
-    const onVis = () => {
-      if (!document.hidden) setRefreshKey((k) => k + 1);
-    };
-    document.addEventListener("visibilitychange", onVis);
-
-    return () => {
-      window.removeEventListener("nx_progress_updated", onProgress);
-      window.removeEventListener("nx_views_updated", onViews);
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, []);
+  // Removed refreshKey effect and all references to setRefreshKey as they are no longer used.
 
   // ✅ Keep your curated HOME sections (we will pick Recommended + Latest from here)
   const homeSections = useMemo(() => sections, []);

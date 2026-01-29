@@ -200,41 +200,38 @@ export default function MyList() {
               console.log(m);
               return (
                 <div key={m.id} className="nx-gridCard">
-                <div
-                  className="nx-gridCard__thumb"
-                  onClick={() => nav(`/watch/${m.id}`)}
-                >
-                  <VideoThumb
-                    id={m.id}
-                    src={m.video}
-                    alt={m.title}
-                    fallback={m.thumb || `https://picsum.photos/seed/${m.id}/600/360.jpg` }
-                    
-                    seekTo={0.1}
-                  />
-                  
-                  <div className="nx-gridCard__dur">{m.duration}</div>
-                </div>
-
-                <div className="nx-gridCard__meta">
-                  <div className="nx-gridCard__title">{m.title}</div>
-                  <div className="nx-gridCard__sub">
-                    {m.uploadedAt ? `Uploaded: ${m.uploadedAt}` : ""}
-                  </div>
-
-                  <button
-                    className="nx-btn nx-btn--ghost"
-                    style={{ marginTop: 10 }}
-                    onClick={() => {
-                      toggleMyList(m.id);
-                      window.location.reload(); // simple refresh without changing UI logic
-                    }}
+                  <div
+                    className="nx-gridCard__thumb"
+                    onClick={() => nav(`/watch/${m.id}`)}
                   >
-                    Remove from My List
-                  </button>
+                    <VideoThumb
+                      id={m.id}
+                      src={m.video}
+                      alt={m.title}
+                      fallback={m.thumb || `https://picsum.photos/seed/${m.id}/600/360.jpg`}
+                      seekTo={0.1}
+                    />
+                    <div className="nx-gridCard__dur">{m.duration}</div>
+                  </div>
+                  <div className="nx-gridCard__meta">
+                    <div className="nx-gridCard__title">{m.title}</div>
+                    <div className="nx-gridCard__sub">
+                      {m.uploadedAt ? `Uploaded: ${m.uploadedAt}` : ""}
+                    </div>
+                    <button
+                      className="nx-btn nx-btn--ghost"
+                      style={{ marginTop: 10 }}
+                      onClick={() => {
+                        toggleMyList(m.id);
+                        window.location.reload(); // simple refresh without changing UI logic
+                      }}
+                    >
+                      Remove from My List
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
