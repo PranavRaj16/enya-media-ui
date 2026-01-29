@@ -313,8 +313,9 @@
 // }
 
 
+import { VIDEO_SERVER } from "../config/server";
 
-const SF_BASE = "/videos";
+const SF_BASE = `${VIDEO_SERVER}/video`;
 
 export const sections = [
   {
@@ -325,7 +326,7 @@ export const sections = [
         title: "Water Melon vs Ants (Clip)",
         duration: "10:10",
         uploadedAt: "2026-01-21",
-        video: `${SF_BASE}/YTDown.com_YouTube_2-Minute-Timer-ANTS-vs-WATERMELON_Media_YhvLXwmCO4E_002_720p.mp4`,
+        video: `${SF_BASE}/video1.mp4`,
         thumb: "",
       },
       {
@@ -333,7 +334,7 @@ export const sections = [
         title: "Pranavalaya (Clip)",
         duration: "03:47",
         uploadedAt: "2026-01-21",
-        video: `${SF_BASE}/YTDown.com_YouTube_Pranavalaya-8K-Video-Song-Shyam-Singha-R_Media_hovezwINQMo_001_1080p.mp4`,
+        video: `${SF_BASE}/video2.mp4`,
         thumb: "",
       },
       {
@@ -341,7 +342,7 @@ export const sections = [
         title: "Nannu Dochukunduvate (Clip)",
         duration: "03:26",
         uploadedAt: "2026-01-21",
-        video: `${SF_BASE}/YTDown.com_YouTube_Nannu-Dochukunduvate-Colorized-Gulebakav_Media_Wf-VNOlSVI0_001_360p.mp4`,
+        video: `${SF_BASE}/video3.mp4`,
         thumb: "",
       },
       {
@@ -349,7 +350,7 @@ export const sections = [
         title: "Bharatha Vedam (Clip)",
         duration: "07:43",
         uploadedAt: "2026-01-21",
-        video: `${SF_BASE}/YTDown.com_YouTube_Media_VcTrHobgwYM_001_720p.mp4`,
+        video: `${SF_BASE}/video4.mp4`,
         thumb: "",
       },
       {
@@ -357,13 +358,12 @@ export const sections = [
         title: "Shiva Shiva Shankara (Clip)",
         duration: "05:12",
         uploadedAt: "2026-01-21",
-        video: `${SF_BASE}/YTDown.com_YouTube_Shiva-Shiva-Shankara-Song-Damarukam-Naga_Media_lW9RwNQTSfs_001_1080p.mp4`,
+        video: `${SF_BASE}/video5.mp4`,
         thumb: "",
       },
     ],
   },
 
-  // ✅ ADDED: Latest section (shows below Recommended)
   {
     title: "Latest",
     items: [
@@ -372,7 +372,7 @@ export const sections = [
         title: "Latest: Shiva Shiva Shankara (Clip)",
         duration: "05:12",
         uploadedAt: "2026-01-22",
-        video: `${SF_BASE}/YTDown.com_YouTube_Shiva-Shiva-Shankara-Song-Damarukam-Naga_Media_lW9RwNQTSfs_001_1080p.mp4`,
+        video: `${SF_BASE}/video5.mp4`,
         thumb: "",
       },
       {
@@ -380,7 +380,7 @@ export const sections = [
         title: "Latest: Bharatha Vedam (Clip)",
         duration: "07:43",
         uploadedAt: "2026-01-22",
-        video: `${SF_BASE}/YTDown.com_YouTube_Media_VcTrHobgwYM_001_720p.mp4`,
+        video: `${SF_BASE}/video4.mp4`,
         thumb: "",
       },
       {
@@ -388,7 +388,7 @@ export const sections = [
         title: "Latest: Nannu Dochukunduvate (Clip)",
         duration: "03:26",
         uploadedAt: "2026-01-22",
-        video: `${SF_BASE}/YTDown.com_YouTube_Nannu-Dochukunduvate-Colorized-Gulebakav_Media_Wf-VNOlSVI0_001_360p.mp4`,
+        video: `${SF_BASE}/video3.mp4`,
         thumb: "",
       },
       {
@@ -396,7 +396,7 @@ export const sections = [
         title: "Latest: Pranavalaya (Clip)",
         duration: "03:47",
         uploadedAt: "2026-01-22",
-        video: `${SF_BASE}/YTDown.com_YouTube_Pranavalaya-8K-Video-Song-Shyam-Singha-R_Media_hovezwINQMo_001_1080p.mp4`,
+        video: `${SF_BASE}/video2.mp4`,
         thumb: "",
       },
       {
@@ -404,21 +404,21 @@ export const sections = [
         title: "Latest: Water Melon vs Ants (Clip)",
         duration: "10:10",
         uploadedAt: "2026-01-22",
-        video: `${SF_BASE}/YTDown.com_YouTube_2-Minute-Timer-ANTS-vs-WATERMELON_Media_YhvLXwmCO4E_002_720p.mp4`,
+        video: `${SF_BASE}/video1.mp4`,
         thumb: "",
       },
     ],
   },
 ];
 
-// Short Films page
+// Short Films
 export const shortFilms = [
   {
     id: "s1",
     title: "Shiva Shiva Shankara (Clip)",
     duration: "05:12",
     uploadedAt: "2026-01-21",
-    video: `${SF_BASE}/YTDown.com_YouTube_Shiva-Shiva-Shankara-Song-Damarukam-Naga_Media_lW9RwNQTSfs_001_1080p.mp4`,
+    video: `${SF_BASE}/video5.mp4`,
     thumb: "",
   },
   {
@@ -426,7 +426,7 @@ export const shortFilms = [
     title: "Bharatha Vedam (Clip)",
     duration: "07:43",
     uploadedAt: "2026-01-21",
-    video: `${SF_BASE}/YTDown.com_YouTube_Media_VcTrHobgwYM_001_720p.mp4`,
+    video: `${SF_BASE}/video4.mp4`,
     thumb: "",
   },
   {
@@ -434,7 +434,7 @@ export const shortFilms = [
     title: "Nannu Dochukunduvate (Clip)",
     duration: "03:26",
     uploadedAt: "2026-01-21",
-    video: `${SF_BASE}/YTDown.com_YouTube_Nannu-Dochukunduvate-Colorized-Gulebakav_Media_Wf-VNOlSVI0_001_360p.mp4`,
+    video: `${SF_BASE}/video3.mp4`,
     thumb: "",
   },
   {
@@ -442,41 +442,47 @@ export const shortFilms = [
     title: "Pranavalaya (Clip)",
     duration: "03:47",
     uploadedAt: "2026-01-21",
-    video: `${SF_BASE}/YTDown.com_YouTube_Pranavalaya-8K-Video-Song-Shyam-Singha-R_Media_hovezwINQMo_001_1080p.mp4`,
+    video: `${SF_BASE}/video2.mp4`,
     thumb: "",
   },
 ];
 
-// keep these exports so your other pages don’t crash
+// Keep others safe
 export const movies = [
   {
     id: "mv1",
-    title: "Movie: Srikanth And oOha",
+    title: "Movie: Srikanth And Ooha",
     duration: "15:57",
-    thumb: "https://picsum.photos/seed/mv1/500/280.jpg",
     uploadedAt: "2026-01-20",
-    video: `${SF_BASE}/YTDown.com_YouTube_Srikanth-And-ooha-Superhit-Movie-Part-2_Media_4l1L4M-qYQU_001_1080p.mp4`,
+    video: `${SF_BASE}/video6.mp4`,
+    thumb: "https://picsum.photos/seed/mv1/500/280.jpg",
   },
 ];
 
 export const rereleases = [
   {
-    id: "r1",
-    title: "Gundamma Katha (Re-release)",
-    video: "/videos/xyz.mp4",
-    thumb: "/thumbs/gundamma.jpg", // ✅ keep ONE thumb only
-    duration: "2:45:00",
-    actor: "NTR",
-    actress: "Savitri",
-    director: "K. Kamalakara Kameswara Rao",
-    originalReleaseDate: "1962-01-31",
-    rereleaseDate: "2026-02-01",
-    genre: "Comedy / Drama",
-  },
+  id: "r1",
+  title: "Gundamma Katha (Re-release)",
+  video: "/videos/xyz.mp4",
+  thumb: "/thumbs/xyz.jpg",
+  duration: "2:45:00",
+  actor: "NTR",
+  actress: "Savitri",
+  director: "K. Kamalakara Kameswara Rao",
+  originalReleaseDate: "1962-01-31",
+  rereleaseDate: "2026-02-01",
+  genre: "Comedy / Drama",
+  thumb: "/thumbs/gundamma.jpg",
+  }
 ];
 
 export function allMoviesFlat() {
-  return [...sections.flatMap((s) => s.items), ...shortFilms, ...movies, ...rereleases];
+  return [
+    ...sections.flatMap((s) => s.items),
+    ...shortFilms,
+    ...movies,
+    ...rereleases,
+  ];
 }
 
 export function findMovieById(id) {
