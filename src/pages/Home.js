@@ -2074,7 +2074,7 @@
 
 
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Banner from "../components/Banner";
